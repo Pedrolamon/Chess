@@ -1,10 +1,12 @@
-export type PieceType = 'king' | 'queen' | 'rook' | 'bishop' | 'knight' | 'pawn';
+export type PieceType = 'king' | 'queen' | 'rook' | 'bishop' | 'knight' | 'pawn' | 'tank' | 'Suport' | 'estelhonato' | 'indigena' | 'macaco'|'samurai' ;
 export type PieceColor = 'white' | 'black';
 
 export interface Piece {
   type: PieceType;
   color: PieceColor;
   hasMoved?: boolean;
+  isDisabled?: boolean;
+  disabledUntilTurn?: number;
 }
 
 export type Position = { row: number; col: number };

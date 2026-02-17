@@ -73,6 +73,53 @@ function getPawnMoves(board: BoardState, pos: Position, color: PieceColor): Posi
   return moves;
 }
 
+function getEstelhonatarioMoves (board: BoardState, pos: Position, color: PieceColor): Position[] {
+ const moves: Position[] = []
+ const directions = [
+  { row: -1, col: 0 }, { row: 1, col: 0 }, { row: 0, col: -1 }, { row: 0, col: 1 },
+  { row: -1, col: -1 }, { row: -1, col: 1 }, { row: 1, col: -1 }, { row: 1, col: 1 }
+];
+
+for(const d of directions){
+  const target = {row: pos.row + d.row, col: pos.col + d.col };
+
+  if (isInBounds(target)){
+    if (isEmpty(board,target) || isEnemy(board,target,color)){
+      moves.push
+    }
+  }
+}
+  return moves
+}
+
+function aplicarGolpeEstelionatario(board: BoardState, pos: Position, color: PieceColor) {
+  const inimigosNoAlcance: Position[] = [];
+
+  // Varre um quadrado de 7x7 em volta da peça (raio de 3)
+  for (let r = -3; r <= 3; r++) {
+    for (let c = -3; c <= 3; c++) {
+      const target = { row: pos.row + r, col: pos.col + c };
+
+      if (isInBounds(target) && isEnemy(board, target, color)) {
+        inimigosNoAlcance.push(target);
+      }
+    }
+  }
+
+  // Sorteia até 2 inimigos para desabilitar
+  const alvosParaDesabilitar = inimigosNoAlcance
+    .sort(() => Math.random() - 0.5) // Embaralha a lista (aleatório)
+    .slice(0, 2); // Pega os 2 primeiros
+
+  alvosParaDesabilitar.forEach(alvo => {
+    const peca = board[alvo.row][alvo.col];
+    if (peca) {
+      peca.isDisabled = true; // Você deve tratar isso na lógica de turno
+      console.log(`Pça em ${alvo.row},${alvo.col} caiu no golpe!`);
+    }
+  });
+};
+
 function getRookMoves(board: BoardState, pos: Position, color: PieceColor): Position[] {
   const moves: Position[] = [];
   const directions = [{ row: -1, col: 0 }, { row: 1, col: 0 }, { row: 0, col: -1 }, { row: 0, col: 1 }];
@@ -107,6 +154,20 @@ function getBishopMoves(board: BoardState, pos: Position, color: PieceColor): Po
     }
   }
   return moves;
+}
+
+function getTankMoves(board: BoardState, pos: Position, color: PieceColor): Position[] {
+  const moves: Position[] = [];
+  for(let row = 0; row < 8; row++){
+    for (let col = 0; col < 8; col++) {
+      const target = {row, col};
+
+      if (isEmpty(board, target)){
+        moves.push(target);
+      }
+    }
+  }
+  return moves
 }
 
 function getQueenMoves(board: BoardState, pos: Position, color: PieceColor): Position[] {
@@ -154,6 +215,7 @@ function getRawMoves(board: BoardState, pos: Position): Position[] {
     case 'bishop': return getBishopMoves(board, pos, piece.color);
     case 'queen': return getQueenMoves(board, pos, piece.color);
     case 'king': return getKingMoves(board, pos, piece.color);
+    case 'tank': return getTankMoves(board,pos, piece.color)
     default: return [];
   }
 }
@@ -190,6 +252,20 @@ function isSquareAttacked(board: BoardState, pos: Position, byColor: PieceColor)
     }
   }
   return false;
+}
+
+function refreshPieces(board: BoardState, currentPlayerColor: PieceColor) {
+  for (let row = 0; row < 8; row++) {
+    for (let col = 0; col < 8; col++) {
+      const piece = board[row][col];
+      
+      // Se a peça for do jogador atual e estiver desabilitada, nós a liberamos
+      if (piece && piece.color === currentPlayerColor && piece.isDisabled) {
+        piece.isDisabled = false;
+        console.log(`A peça ${piece.type} na posição [${row},${col}] foi liberada!`);
+      }
+    }
+  }
 }
 
 function wouldBeInCheck(board: BoardState, from: Position, to: Position, color: PieceColor): boolean {

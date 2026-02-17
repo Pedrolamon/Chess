@@ -4,7 +4,7 @@ import type { PlayerData } from '../types/pieces'
 import { SPECIAL_PIECES } from '../types/pieces'
 
 import chessBattle from "../assets/chess-battle.png"
-import bg from "../assets/bg-nuvens.png"
+import card from "../assets/card.png"
 
 export function HomePage() {
   const navigate = useNavigate()
