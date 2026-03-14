@@ -4,7 +4,7 @@ import type { PlayerData } from '../types/pieces'
 import { SPECIAL_PIECES } from '../types/pieces'
 
 import chessBattle from "../assets/chess-battle.png"
-import card from "../assets/card.png"
+
 
 export function HomePage() {
   const navigate = useNavigate()
@@ -81,6 +81,13 @@ export function HomePage() {
           className="w-[90%] max-w-md bg-blue-600 hover:bg-blue-500 text-white text-xl font-bold py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition"
         >
           ▶️ Jogo Clássico
+        </button>
+
+        <button
+          onClick={() => navigate('/newgame')}
+          className="w-[90%] max-w-md bg-blue-600 hover:bg-blue-500 text-white text-xl font-bold py-5 rounded-2xl shadow-xl flex items-center justify-center gap-3 transition"
+        >
+          ▶️ New game
         </button>
 
         <button

@@ -22,10 +22,8 @@ export function ShopPage() {
         SPECIAL_PIECES.find((p: any) => p.id === 'bishop'),
         SPECIAL_PIECES.find((p: any) => p.id === 'knight'),
         SPECIAL_PIECES.find((p: any) => p.id === 'knight'),
-        SPECIAL_PIECES.find((p: any) => p.id === 'pawn'),
-        SPECIAL_PIECES.find((p: any) => p.id === 'pawn'),
-        SPECIAL_PIECES.find((p: any) => p.id === 'pawn'),
-        SPECIAL_PIECES.find((p: any) => p.id === 'pawn'),
+        SPECIAL_PIECES.find((p: any) => p.id === 'tank'),
+        SPECIAL_PIECES.find((p: any) => p.id === 'tank'),
       ].filter(Boolean),
       currentDeck: {
         pieces: [],

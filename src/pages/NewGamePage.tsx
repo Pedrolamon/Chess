@@ -13,7 +13,7 @@ import type { BoardState, Piece, PieceColor, PieceType, Position } from '../type
 import { ChessBoard } from '../components/ChessBoard';
 import { PromotionModal } from '../components/PromotionModal';
 
-export function GamePage() {
+export function NewGamePage() {
   const navigate = useNavigate();
   const [board, setBoard] = useState<BoardState>(createInitialBoard);
   const [turn, setTurn] = useState<PieceColor>('white');
@@ -141,7 +141,7 @@ export function GamePage() {
         <div className="flex flex-wrap gap-0.5 min-h-6 py-1 px-2 max-w-[480px]">
           {capturedPieces.black.map((p, i) => (
             <span key={i} className="text-xl opacity-85 text-gray-900">
-              {p.type === 'pawn' ? '♟' : p.type === 'rook' ? '♜' : p.type === 'knight' ? '♞' : p.type === 'bishop' ? '♝' : p.type === 'queen' ? '♛' : '♚'}
+              {p.type === 'pawn' ? '♟' : p.type === 'rook' ? '♜' : p.type === 'knight' ? '♞' : p.type === 'bishop' ? '♝' : p.type === 'queen' ? '♛' : p.type === 'tank' ? '🛡️' : '♚'}
             </span>
           ))}
         </div>
@@ -160,7 +160,7 @@ export function GamePage() {
         <div className="flex flex-wrap gap-0.5 min-h-6 py-1 px-2 max-w-[480px]">
           {capturedPieces.white.map((p, i) => (
             <span key={i} className="text-xl opacity-85 text-gray-100">
-              {p.type === 'pawn' ? '♙' : p.type === 'rook' ? '♖' : p.type === 'knight' ? '♘' : p.type === 'bishop' ? '♗' : p.type === 'queen' ? '♕' : '♔'}
+              {p.type === 'pawn' ? '♙' : p.type === 'rook' ? '♖' : p.type === 'knight' ? '♘' : p.type === 'bishop' ? '♗' : p.type === 'queen' ? '♕': p.type === 'tank' ? '🛡️' : '♔'}
             </span>
           ))}
         </div>

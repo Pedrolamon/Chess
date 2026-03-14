@@ -7,7 +7,7 @@ export function createInitialBoard(): BoardState {
   const board: BoardState = Array(8).fill(null).map(() => Array(8).fill(null));
 
   const setupRow = (row: number, color: PieceColor) => {
-    const pieceOrder: PieceType[] = ['rook', 'knight', 'bishop', 'queen', 'king', 'bishop', 'knight', 'rook'];
+    const pieceOrder: PieceType[] = ['tank', 'knight', 'bishop', 'queen', 'king', 'bishop', 'knight', 'tank'];
     for (let col = 0; col < 8; col++) {
       board[row][col] = { type: pieceOrder[col], color, hasMoved: false };
     }
@@ -42,6 +42,7 @@ function isEmpty(board: BoardState, pos: Position): boolean {
 
 function isEnemy(board: BoardState, pos: Position, color: PieceColor): boolean {
   const piece = getPiece(board, pos);
+  if (piece?.type === 'tank') return false;
   return piece !== null && piece.color !== color;
 }
 

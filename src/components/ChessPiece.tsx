@@ -8,6 +8,7 @@ const PIECE_SYMBOLS: Record<string, Record<string, string>> = {
     bishop: '♗',
     knight: '♘',
     pawn: '♙',
+    tank: '⛨',
   },
   black: {
     king: '♚',
@@ -16,6 +17,7 @@ const PIECE_SYMBOLS: Record<string, Record<string, string>> = {
     bishop: '♝',
     knight: '♞',
     pawn: '♟',
+    tank: '⛨',
   },
 };
 

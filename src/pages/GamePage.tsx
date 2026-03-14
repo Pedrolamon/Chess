@@ -141,7 +141,7 @@ export function GamePage() {
         <div className="flex flex-wrap gap-0.5 min-h-6 py-1 px-2 max-w-[480px]">
           {capturedPieces.black.map((p, i) => (
             <span key={i} className="text-xl opacity-85 text-gray-900">
-              {p.type === 'pawn' ? '♟' : p.type === 'rook' ? '♜' : p.type === 'knight' ? '♞' : p.type === 'bishop' ? '♝' : p.type === 'queen' ? '♛' : '♚'}
+              {p.type === 'pawn' ? '♟' : p.type === 'rook' ? '♜' : p.type === 'tank' ? '♜' : p.type === 'knight' ? '♞' : p.type === 'bishop' ? '♝' : p.type === 'queen' ? '♛' : '♚'}
             </span>
           ))}
         </div>
